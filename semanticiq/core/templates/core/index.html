@@ -1234,40 +1234,365 @@
         scroll-behavior: auto !important;
       }
     }
-  
-    .vision-stack {border:1px solid var(--line); padding:18px; background:var(--paper); color:var(--ink); box-shadow:var(--shadow);}
-    .stack-heading,.stack-base,.layer-meta {font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;}
-    .stack-heading {display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
-    .stack-heading span {color:var(--muted);}
-    .stack-link {display:grid;grid-template-columns:24px 70px 1fr 16px;align-items:center;gap:9px;padding:12px 9px;margin:5px 0;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--white);transition:background .2s,border-color .2s;}
-    .stack-link strong {font-family:var(--font-display);font-size:1.35rem;text-transform:uppercase;line-height:1;}
-    .stack-num {font-family:var(--font-mono);font-size:.68rem;color:var(--bronze-dark);}
-    .stack-title {font-size:.86rem;line-height:1.25;}
-    .stack-link:hover,.stack-link:focus-visible {border-color:var(--bronze);background:var(--warm);color:var(--ink);}
-    .stack-core {border:2px solid var(--bronze);background:var(--warm);}
-    .stack-base {text-align:center;padding:10px 0 0;color:var(--muted);}
-    .stack-intro {max-width:820px;font-size:1.12rem;margin:20px 0 32px;}
-    .layer-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-    .layer-detail {padding:26px;border:1px solid var(--line);background:var(--white);scroll-margin-top:100px;}
-    .layer-detail:target,.layer-core {border-color:var(--bronze);box-shadow:inset 4px 0 var(--bronze);}
-    .layer-meta {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--bronze-dark);}
-    .layer-meta span {color:var(--muted);font-size:.62rem;}
-    .layer-detail h3 {font-family:var(--font-display);font-size:2rem;margin:12px 0;}
-    .layer-question {font-weight:500;}
-    .layer-cta {color:var(--bronze-dark);font-weight:600;}
-    .vision-faq {border-bottom:1px solid var(--line);padding:16px 0;}
-    .vision-faq summary {font-weight:600;cursor:pointer;}
-    .vision-faq p {margin:12px 0 0;max-width:800px;}
-    @media(max-width:767px){.layer-grid{grid-template-columns:1fr}.vision-stack{padding:12px}.stack-link{grid-template-columns:20px 62px 1fr 12px;gap:6px}.layer-detail{padding:20px}}
 
-.hero {background:linear-gradient(120deg,#101923,#202b34);color:#f4f1eb;min-height:auto;padding-bottom:90px;}
-.hero .hero-sub {color:#c3cdd3}.hero .eyebrow{color:#d79a56}.hero .btn-veldar-outline{color:#f4f1eb;border-color:#84939e}.hero .display-title{color:#f4f1eb}.hero .accent{color:#d79a56}
-.process-visual{position:relative;z-index:2;border:1px solid #53616b;background:#15212b;padding:18px;box-shadow:0 20px 50px #0003}.process-visual svg{display:block;width:100%;height:auto}.process-label{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;color:#aebec8}.process-flow{animation:process-flow 2s linear infinite}@keyframes process-flow{to{stroke-dashoffset:-40}}
-.vision-stack{margin:0 0 32px;background:#17232d;color:#f4f1eb;box-shadow:none}.vision-stack .stack-heading span,.vision-stack .stack-base{color:#bac6ce}.stack-link{background:#22313c;color:#f4f1eb;border-color:#465661;grid-template-columns:30px 100px 1fr 20px}.stack-link .stack-num{color:#d79a56}.stack-link:hover,.stack-link:focus-visible{background:#354653;color:white}.stack-core{background:#493626;border-color:#d79a56}.stack-link.stack-core:hover{background:#60452e}
-.layer-detail{background:#edf1f2;display:flex;flex-direction:column}.layer-detail:nth-child(2n){background:#e5e9ec}.layer-detail.layer-core{background:#f4e4d1;border:2px solid var(--bronze);box-shadow:inset 4px 0 var(--bronze)}.layer-detail .layer-cta{margin-top:auto;align-self:flex-start}.layer-meta svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
-.vision-ticker{overflow:hidden;background:#19232c;color:#d9e0e4;border-block:1px solid #45535d;padding:15px 0}.vision-ticker-track{display:flex;width:max-content;animation:vision-scroll 34s linear infinite}.vision-ticker span{white-space:nowrap;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:0 28px}.vision-ticker span:before{content:'◆';color:#d79a56;margin-right:20px}@keyframes vision-scroll{to{transform:translateX(-50%)}}.vision-ticker:hover .vision-ticker-track{animation-play-state:paused}
-@media(max-width:767px){.hero{padding-bottom:48px}.stack-link{grid-template-columns:22px 65px 1fr 14px}.process-visual{padding:12px}}@media(prefers-reduced-motion:reduce){.process-flow,.vision-ticker-track{animation:none}.vision-ticker{overflow-x:auto}}
-</style>
+    .vision-stack {
+      border: 1px solid var(--line);
+      padding: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .stack-heading,
+    .stack-base,
+    .layer-meta {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .stack-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stack-heading span {
+      color: var(--muted);
+    }
+
+    .stack-link {
+      display: grid;
+      grid-template-columns: 24px 70px 1fr 16px;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 9px;
+      margin: 5px 0;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--white);
+      transition: background .2s, border-color .2s;
+    }
+
+    .stack-link strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .stack-num {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      color: var(--bronze-dark);
+    }
+
+    .stack-title {
+      font-size: .86rem;
+      line-height: 1.25;
+    }
+
+    .stack-link:hover,
+    .stack-link:focus-visible {
+      border-color: var(--bronze);
+      background: var(--warm);
+      color: var(--ink);
+    }
+
+    .stack-core {
+      border: 2px solid var(--bronze);
+      background: var(--warm);
+    }
+
+    .stack-base {
+      text-align: center;
+      padding: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .stack-intro {
+      max-width: 820px;
+      font-size: 1.12rem;
+      margin: 20px 0 32px;
+    }
+
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .layer-detail {
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      scroll-margin-top: 100px;
+    }
+
+    .layer-detail:target,
+    .layer-core {
+      border-color: var(--bronze);
+      box-shadow: inset 4px 0 var(--bronze);
+    }
+
+    .layer-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--bronze-dark);
+    }
+
+    .layer-meta span {
+      color: var(--muted);
+      font-size: .62rem;
+    }
+
+    .layer-detail h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 12px 0;
+    }
+
+    .layer-question {
+      font-weight: 500;
+    }
+
+    .layer-cta {
+      color: var(--bronze-dark);
+      font-weight: 600;
+    }
+
+    .vision-faq {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .vision-faq summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vision-faq p {
+      margin: 12px 0 0;
+      max-width: 800px;
+    }
+
+    @media(max-width:767px) {
+      .layer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .vision-stack {
+        padding: 12px
+      }
+
+      .stack-link {
+        grid-template-columns: 20px 62px 1fr 12px;
+        gap: 6px
+      }
+
+      .layer-detail {
+        padding: 20px
+      }
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101923, #202b34);
+      color: #f4f1eb;
+      min-height: auto;
+      padding-bottom: 90px;
+    }
+
+    .hero .hero-sub {
+      color: #c3cdd3
+    }
+
+    .hero .eyebrow {
+      color: #d79a56
+    }
+
+    .hero .btn-veldar-outline {
+      color: #f4f1eb;
+      border-color: #84939e
+    }
+
+    .hero .display-title {
+      color: #f4f1eb
+    }
+
+    .hero .accent {
+      color: #d79a56
+    }
+
+    .process-visual {
+      position: relative;
+      z-index: 2;
+      border: 1px solid #53616b;
+      background: #15212b;
+      padding: 18px;
+      box-shadow: 0 20px 50px #0003
+    }
+
+    .process-visual svg {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .process-label {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      letter-spacing: .08em;
+      color: #aebec8
+    }
+
+    .process-flow {
+      animation: process-flow 2s linear infinite
+    }
+
+    @keyframes process-flow {
+      to {
+        stroke-dashoffset: -40
+      }
+    }
+
+    .vision-stack {
+      margin: 0 0 32px;
+      background: #17232d;
+      color: #f4f1eb;
+      box-shadow: none
+    }
+
+    .vision-stack .stack-heading span,
+    .vision-stack .stack-base {
+      color: #bac6ce
+    }
+
+    .stack-link {
+      background: #22313c;
+      color: #f4f1eb;
+      border-color: #465661;
+      grid-template-columns: 30px 100px 1fr 20px
+    }
+
+    .stack-link .stack-num {
+      color: #d79a56
+    }
+
+    .stack-link:hover,
+    .stack-link:focus-visible {
+      background: #354653;
+      color: white
+    }
+
+    .stack-core {
+      background: #493626;
+      border-color: #d79a56
+    }
+
+    .stack-link.stack-core:hover {
+      background: #60452e
+    }
+
+    .layer-detail {
+      background: #edf1f2;
+      display: flex;
+      flex-direction: column
+    }
+
+    .layer-detail:nth-child(2n) {
+      background: #e5e9ec
+    }
+
+    .layer-detail.layer-core {
+      background: #f4e4d1;
+      border: 2px solid var(--bronze);
+      box-shadow: inset 4px 0 var(--bronze)
+    }
+
+    .layer-detail .layer-cta {
+      margin-top: auto;
+      align-self: flex-start
+    }
+
+    .layer-meta svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6
+    }
+
+    .vision-ticker {
+      overflow: hidden;
+      background: #19232c;
+      color: #d9e0e4;
+      border-block: 1px solid #45535d;
+      padding: 15px 0
+    }
+
+    .vision-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: vision-scroll 34s linear infinite
+    }
+
+    .vision-ticker span {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: .76rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 0 28px
+    }
+
+    .vision-ticker span:before {
+      content: '◆';
+      color: #d79a56;
+      margin-right: 20px
+    }
+
+    @keyframes vision-scroll {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .vision-ticker:hover .vision-ticker-track {
+      animation-play-state: paused
+    }
+
+    @media(max-width:767px) {
+      .hero {
+        padding-bottom: 48px
+      }
+
+      .stack-link {
+        grid-template-columns: 22px 65px 1fr 14px
+      }
+
+      .process-visual {
+        padding: 12px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .process-flow,
+      .vision-ticker-track {
+        animation: none
+      }
+
+      .vision-ticker {
+        overflow-x: auto
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -1318,7 +1643,8 @@
               <span class="accent">physical industries.</span>
             </h1>
 
-            <p class="hero-sub">We combine engineering physics, industrial data and AI to make physical systems easier to model, understand, optimise and autonomously operate.</p>
+            <p class="hero-sub">Veldar combines engineering physics, industrial data and AI to make physical systems
+              easier to model, understand, optimise and operate autonomously.</p>
 
             <div class="hero-actions">
               {% if user.is_authenticated %}
@@ -1330,20 +1656,169 @@
             </div>
           </div>
 
-          <div class="col-lg-5 reveal"><div class="process-visual"><div class="process-label">PHYSICAL SYSTEM / COMPUTATIONAL INTELLIGENCE</div><svg viewBox="0 0 480 300" role="img" aria-label="Illustrative industrial process with connected equipment and flowing measurements"><defs><pattern id="process-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8195a6" stroke-opacity=".14"/></pattern></defs><rect width="480" height="300" fill="url(#process-grid)"/><g fill="none" stroke="#8ba8b5" stroke-width="2"><path d="M24 150H86M146 150H210V86H300V150H370M430 150H458V242H116V180"/><rect x="86" y="105" width="60" height="75" rx="8"/><path d="M86 130Q116 143 146 130M86 160Q116 173 146 160"/><circle cx="255" cy="86" r="24" fill="#17232d"/><path d="M243 72L272 86 243 100Z"/><rect x="370" y="112" width="60" height="76" rx="5"/><path d="M380 125L420 175M380 145L404 175M396 125L420 155"/><path d="M116 105V55H255M400 112V55H255" stroke-dasharray="4 6"/></g><g fill="#d79a56"><circle cx="116" cy="55" r="4"/><circle cx="255" cy="55" r="4"/><circle cx="400" cy="55" r="4"/></g><path class="process-flow" d="M24 150H86M146 150H210V86H231M279 86H300V150H370M430 150H458V242H116V180" fill="none" stroke="#d79a56" stroke-width="3" stroke-dasharray="5 15"/><g fill="#aebec8" font-size="10" font-family="monospace"><text x="86" y="200">VESSEL</text><text x="236" y="125">PUMP</text><text x="370" y="207">EXCHANGER</text><text x="24" y="140">FEED</text><text x="170" y="265">PHYSICAL FEEDBACK LOOP</text></g></svg><div class="process-label">OBSERVE · MODEL · UNDERSTAND · DECIDE · ACT</div></div></div>
+          <div class="col-lg-5 reveal">
+            <div class="process-visual">
+              <div class="process-label">PHYSICAL SYSTEM / COMPUTATIONAL INTELLIGENCE</div><svg viewBox="0 0 480 300"
+                role="img"
+                aria-label="Illustrative industrial process with connected equipment and flowing measurements">
+                <defs>
+                  <pattern id="process-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M24 0H0V24" fill="none" stroke="#8195a6" stroke-opacity=".14" />
+                  </pattern>
+                </defs>
+                <rect width="480" height="300" fill="url(#process-grid)" />
+                <g fill="none" stroke="#8ba8b5" stroke-width="2">
+                  <path d="M24 150H86M146 150H210V86H300V150H370M430 150H458V242H116V180" />
+                  <rect x="86" y="105" width="60" height="75" rx="8" />
+                  <path d="M86 130Q116 143 146 130M86 160Q116 173 146 160" />
+                  <circle cx="255" cy="86" r="24" fill="#17232d" />
+                  <path d="M243 72L272 86 243 100Z" />
+                  <rect x="370" y="112" width="60" height="76" rx="5" />
+                  <path d="M380 125L420 175M380 145L404 175M396 125L420 155" />
+                  <path d="M116 105V55H255M400 112V55H255" stroke-dasharray="4 6" />
+                </g>
+                <g fill="#d79a56">
+                  <circle cx="116" cy="55" r="4" />
+                  <circle cx="255" cy="55" r="4" />
+                  <circle cx="400" cy="55" r="4" />
+                </g>
+                <path class="process-flow" d="M24 150H86M146 150H210V86H231M279 86H300V150H370M430 150H458V242H116V180"
+                  fill="none" stroke="#d79a56" stroke-width="3" stroke-dasharray="5 15" />
+                <g fill="#aebec8" font-size="10" font-family="monospace"><text x="86" y="200">VESSEL</text><text x="236"
+                    y="125">PUMP</text><text x="370" y="207">EXCHANGER</text><text x="24" y="140">FEED</text><text
+                    x="170" y="265">PHYSICAL FEEDBACK LOOP</text></g>
+              </svg>
+              <div class="process-label">OBSERVE · MODEL · UNDERSTAND · DECIDE · ACT</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
 
-    <section class="section-pad light" id="platform"><div class="container-xl"><div class="eyebrow">The platform vision</div><h2 class="section-title">From physical reality to intelligent action.</h2><p class="stack-intro">Physical models are the backbone of Veldar. Better measurements and contextualised data make those models more reliable; engineering intelligence turns them into useful decisions. Our initial focus is modelling and engineering investigations. The wider stack is a direction we are exploring with industry, not a catalogue of available products.</p><div class="vision-stack" aria-label="Seven layers of the Veldar vision"><div class="stack-heading">THE VELDAR STACK <span>Explore each layer ↓</span></div><a class="stack-link " href="#layer-sense"><span class="stack-num">01</span><strong>Sense</strong><span class="stack-title">Instrumentation &amp; measurement</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-compute"><span class="stack-num">02</span><strong>Compute</strong><span class="stack-title">Industrial edge intelligence</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-connect"><span class="stack-num">03</span><strong>Connect</strong><span class="stack-title">Physics-aware data infrastructure</span><span aria-hidden="true">↗</span></a><a class="stack-link stack-core" href="#layer-model"><span class="stack-num">04</span><strong>Model</strong><span class="stack-title">Physical modelling infrastructure</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-reason"><span class="stack-num">05</span><strong>Reason</strong><span class="stack-title">Engineering intelligence &amp; specialised AI</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-decide"><span class="stack-num">06</span><strong>Decide</strong><span class="stack-title">Simulation &amp; optimisation</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-act"><span class="stack-num">07</span><strong>Act</strong><span class="stack-title">Control &amp; physical autonomy</span><span aria-hidden="true">↗</span></a><div class="stack-base">FROM PHYSICAL MEASUREMENT TO AUTONOMOUS ACTION</div></div><div class="layer-grid"><article class="layer-detail " id="layer-sense"><div class="layer-meta">01 · SENSE </div><h3>Instrumentation &amp; measurement</h3><p>Identify gaps in physical observability. Explore virtual sensors, measurement reconciliation and additional instrumentation where existing data cannot adequately describe a process.</p><p class="layer-question">Which critical physical variables are difficult to measure?</p><a class="layer-cta" href="#contact" data-interest="Sense">Discuss →</a></article><article class="layer-detail " id="layer-compute"><div class="layer-meta">02 · COMPUTE </div><h3>Industrial edge intelligence</h3><p>Explore local execution of physics models and AI on industrial edge infrastructure, including resilient deployments in harsh or disconnected environments.</p><p class="layer-question">Where do connectivity, latency or security constrain intelligence?</p><a class="layer-cta" href="#contact" data-interest="Compute">Discuss →</a></article><article class="layer-detail " id="layer-connect"><div class="layer-meta">03 · CONNECT </div><h3>Physics-aware data infrastructure</h3><p>Bring telemetry, engineering records and equipment specifications into a consistent physical context. Prioritise units, provenance, asset relationships and measurement quality.</p><p class="layer-question">What data barriers prevent useful engineering models?</p><a class="layer-cta" href="#contact" data-interest="Connect">Discuss →</a></article><article class="layer-detail layer-core" id="layer-model"><div class="layer-meta">04 · MODEL </div><h3>Physical modelling infrastructure</h3><p>Make it faster and simpler to construct, calibrate and maintain physics-grounded models of equipment and interconnected processes. These models provide a reusable foundation for industrial intelligence.</p><p class="layer-question">Which systems are too costly or complex to model today?</p><a class="layer-cta" href="#contact" data-interest="Model">Discuss →</a></article><article class="layer-detail " id="layer-reason"><div class="layer-meta">05 · REASON </div><h3>Engineering intelligence &amp; specialised AI</h3><p>Sentinel, our first application, uses physical models and operational evidence to investigate deviations and test engineering hypotheses. Our longer-term direction includes specialised models and customer-specific intelligence. Alchemy sits within this broader reasoning and model-development direction; contact us to discuss its scope.</p><p class="layer-question">Which engineering investigations consume the most time?</p><a class="layer-cta" href="#contact" data-interest="Reason">Discuss →</a></article><article class="layer-detail " id="layer-decide"><div class="layer-meta">06 · DECIDE </div><h3>Simulation &amp; optimisation</h3><p>Explore counterfactual simulation, operating constraints and trade-offs to evaluate interventions before they are applied. Build towards evidence-backed operational decisions.</p><p class="layer-question">Which operating decisions are difficult to evaluate today?</p><a class="layer-cta" href="#contact" data-interest="Decide">Discuss →</a></article><article class="layer-detail " id="layer-act"><div class="layer-meta">07 · ACT </div><h3>Control &amp; physical autonomy</h3><p>Progress from recommendations and approved interventions through existing control systems towards bounded supervisory control. Explore dedicated controllers and robotic interventions where justified, with independent safeguards and validation.</p><p class="layer-question">Which recurring manual interventions would you automate?</p><a class="layer-cta" href="#contact" data-interest="Act">Discuss →</a></article></div></div></section>
-    <div class="vision-ticker" aria-label="Physical observability · Resilient edge computing · Trusted industrial data · Living physical models · Engineering intelligence"><div class="vision-ticker-track"><span>Physical observability</span><span>Resilient edge computing</span><span>Trusted industrial data</span><span>Living physical models</span><span>Engineering intelligence</span><span aria-hidden="true">Physical observability</span><span aria-hidden="true">Resilient edge computing</span><span aria-hidden="true">Trusted industrial data</span><span aria-hidden="true">Living physical models</span><span aria-hidden="true">Engineering intelligence</span></div></div><section class="section-pad dark" id="vision"><div class="container-xl"><div class="eyebrow">Our approach</div><h2 class="section-title">One physical foundation. Many applications.</h2><p class="stack-intro">Build a model once, improve it with operational evidence and reuse it across engineering workflows. Start with a defined problem, validate the result and expand only where the value is proven. Our ambition is to connect measurement, modelling, reasoning and action throughout the physical lifecycle.</p></div></section><div class="vision-ticker" aria-label="Reliability · Energy efficiency · Throughput · Performance verification · Bounded autonomy"><div class="vision-ticker-track"><span>Reliability</span><span>Energy efficiency</span><span>Throughput</span><span>Performance verification</span><span>Bounded autonomy</span><span aria-hidden="true">Reliability</span><span aria-hidden="true">Energy efficiency</span><span aria-hidden="true">Throughput</span><span aria-hidden="true">Performance verification</span><span aria-hidden="true">Bounded autonomy</span></div></div><section class="section-pad warm" id="applications">
+    <section class="section-pad light" id="platform">
+      <div class="container-xl">
+        <div class="eyebrow">The platform vision</div>
+        <h2 class="section-title">From physical reality to intelligent action.</h2>
+        <p class="stack-intro">Physical models are the backbone of Veldar. Better measurements and contextualised data
+          make those models more reliable; engineering intelligence turns them into useful decisions. Our initial focus
+          is modelling and engineering investigations. The wider stack is a direction we are exploring with industry,
+          not a catalogue of available products.</p>
+        <div class="vision-stack" aria-label="Seven layers of the Veldar vision">
+          <div class="stack-heading">THE VELDAR STACK <span>Explore each layer ↓</span></div><a class="stack-link "
+            href="#layer-sense"><span class="stack-num">01</span><strong>Sense</strong><span
+              class="stack-title">Instrumentation &amp; measurement</span><span aria-hidden="true">↗</span></a><a
+            class="stack-link " href="#layer-compute"><span class="stack-num">02</span><strong>Compute</strong><span
+              class="stack-title">Industrial edge intelligence</span><span aria-hidden="true">↗</span></a><a
+            class="stack-link " href="#layer-connect"><span class="stack-num">03</span><strong>Connect</strong><span
+              class="stack-title">Physics-aware data infrastructure</span><span aria-hidden="true">↗</span></a><a
+            class="stack-link stack-core" href="#layer-model"><span
+              class="stack-num">04</span><strong>Model</strong><span class="stack-title">Physical modelling
+              infrastructure</span><span aria-hidden="true">↗</span></a><a class="stack-link "
+            href="#layer-reason"><span class="stack-num">05</span><strong>Reason</strong><span
+              class="stack-title">Engineering intelligence &amp; specialised AI</span><span
+              aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-decide"><span
+              class="stack-num">06</span><strong>Decide</strong><span class="stack-title">Simulation &amp;
+              optimisation</span><span aria-hidden="true">↗</span></a><a class="stack-link " href="#layer-act"><span
+              class="stack-num">07</span><strong>Act</strong><span class="stack-title">Control &amp; physical
+              autonomy</span><span aria-hidden="true">↗</span></a>
+          <div class="stack-base">FROM PHYSICAL MEASUREMENT TO AUTONOMOUS ACTION</div>
+        </div>
+        <div class="layer-grid">
+          <article class="layer-detail " id="layer-sense">
+            <div class="layer-meta">01 · SENSE </div>
+            <h3>Instrumentation &amp; measurement</h3>
+            <p>Identify gaps in physical observability. Explore virtual sensors, measurement reconciliation and
+              additional instrumentation where existing data cannot adequately describe a process.</p>
+            <p class="layer-question">Which critical physical variables are difficult to measure?</p><a
+              class="layer-cta" href="#contact" data-interest="Sense">Discuss →</a>
+          </article>
+          <article class="layer-detail " id="layer-compute">
+            <div class="layer-meta">02 · COMPUTE </div>
+            <h3>Industrial edge intelligence</h3>
+            <p>Explore local execution of physics models and AI on industrial edge infrastructure, including resilient
+              deployments in harsh or disconnected environments.</p>
+            <p class="layer-question">Where do connectivity, latency or security constrain intelligence?</p><a
+              class="layer-cta" href="#contact" data-interest="Compute">Discuss →</a>
+          </article>
+          <article class="layer-detail " id="layer-connect">
+            <div class="layer-meta">03 · CONNECT </div>
+            <h3>Physics-aware data infrastructure</h3>
+            <p>Bring telemetry, engineering records and equipment specifications into a consistent physical context.
+              Prioritise units, provenance, asset relationships and measurement quality.</p>
+            <p class="layer-question">What data barriers prevent useful engineering models?</p><a class="layer-cta"
+              href="#contact" data-interest="Connect">Discuss →</a>
+          </article>
+          <article class="layer-detail layer-core" id="layer-model">
+            <div class="layer-meta">04 · MODEL </div>
+            <h3>Physical modelling infrastructure</h3>
+            <p>Make it faster and simpler to construct, calibrate and maintain physics-grounded models of equipment and
+              interconnected processes. These models provide a reusable foundation for industrial intelligence.</p>
+            <p class="layer-question">Which systems are too costly or complex to model today?</p><a class="layer-cta"
+              href="#contact" data-interest="Model">Discuss →</a>
+          </article>
+          <article class="layer-detail " id="layer-reason">
+            <div class="layer-meta">05 · REASON </div>
+            <h3>Engineering intelligence &amp; specialised AI</h3>
+            <p>Sentinel, our first application, uses physical models and operational evidence to investigate deviations
+              and test engineering hypotheses. Our longer-term direction includes specialised models and
+              customer-specific intelligence. Alchemy sits within this broader reasoning and model-development
+              direction; contact us to discuss its scope.</p>
+            <p class="layer-question">Which engineering investigations consume the most time?</p><a class="layer-cta"
+              href="#contact" data-interest="Reason">Discuss →</a>
+          </article>
+          <article class="layer-detail " id="layer-decide">
+            <div class="layer-meta">06 · DECIDE </div>
+            <h3>Simulation &amp; optimisation</h3>
+            <p>Explore counterfactual simulation, operating constraints and trade-offs to evaluate interventions before
+              they are applied. Build towards evidence-backed operational decisions.</p>
+            <p class="layer-question">Which operating decisions are difficult to evaluate today?</p><a class="layer-cta"
+              href="#contact" data-interest="Decide">Discuss →</a>
+          </article>
+          <article class="layer-detail " id="layer-act">
+            <div class="layer-meta">07 · ACT </div>
+            <h3>Control &amp; physical autonomy</h3>
+            <p>Progress from recommendations and approved interventions through existing control systems towards bounded
+              supervisory control. Explore dedicated controllers and robotic interventions where justified, with
+              independent safeguards and validation.</p>
+            <p class="layer-question">Which recurring manual interventions would you automate?</p><a class="layer-cta"
+              href="#contact" data-interest="Act">Discuss →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <div class="vision-ticker"
+      aria-label="Physical observability · Resilient edge computing · Trusted industrial data · Living physical models · Engineering intelligence">
+      <div class="vision-ticker-track"><span>Physical observability</span><span>Resilient edge
+          computing</span><span>Trusted industrial data</span><span>Living physical models</span><span>Engineering
+          intelligence</span><span aria-hidden="true">Physical observability</span><span aria-hidden="true">Resilient
+          edge computing</span><span aria-hidden="true">Trusted industrial data</span><span aria-hidden="true">Living
+          physical models</span><span aria-hidden="true">Engineering intelligence</span></div>
+    </div>
+    <section class="section-pad dark" id="vision">
+      <div class="container-xl">
+        <div class="eyebrow">Our approach</div>
+        <h2 class="section-title">One physical foundation. Many applications.</h2>
+        <p class="stack-intro">Build a model once, improve it with operational evidence and reuse it across engineering
+          workflows. Start with a defined problem, validate the result and expand only where the value is proven. Our
+          ambition is to connect measurement, modelling, reasoning and action throughout the physical lifecycle.</p>
+      </div>
+    </section>
+    <div class="vision-ticker"
+      aria-label="Reliability · Energy efficiency · Throughput · Performance verification · Bounded autonomy">
+      <div class="vision-ticker-track"><span>Reliability</span><span>Energy
+          efficiency</span><span>Throughput</span><span>Performance verification</span><span>Bounded
+          autonomy</span><span aria-hidden="true">Reliability</span><span aria-hidden="true">Energy
+          efficiency</span><span aria-hidden="true">Throughput</span><span aria-hidden="true">Performance
+          verification</span><span aria-hidden="true">Bounded autonomy</span></div>
+    </div>
+    <section class="section-pad warm" id="applications">
       <div class="container-xl">
         <div class="eyebrow reveal">Applications</div>
 
         <div class="row g-5 align-items-end">
           <div class="col-lg-7">
-            <h2 class="section-title reveal">Start with one decision.<br>Expand across the plant.</h2>
+            <h2 class="section-title reveal">Start with one operational problem.<br>Expand across the plant.</h2>
           </div>
 
           <div class="col-lg-5">
@@ -1403,7 +1878,7 @@
             <div class="app-index">05 · Autonomy</div>
             <div class="app-copy">
               <h3>Build toward self-optimising operations</h3>
-              <p>Ground progressively more automated decisions in physics, process constraints and human-defined
+              <p>Ground progressively more automated actions in physics, process constraints and human-defined
                 operating limits.</p>
             </div>
             <div class="app-signal"><span class="signal-label">Outcome</span><span class="signal-value">Trusted
@@ -1413,7 +1888,7 @@
       </div>
     </section>
 
-    
+
     <section class="section-pad warm" id="industries">
       <div class="container-xl">
         <div class="eyebrow reveal">Where Veldar can help</div>
@@ -1425,8 +1900,8 @@
           <div class="col-lg-5">
             <p class="lead-copy reveal">Veldar is focused on asset-intensive continuous-process
               environments where
-              engineers must make sense of interconnected physical systems, ageing equipment and fragmented operational
-              data.</p>
+              engineers must make sense of interconnected physical systems, ageing equipment, fragmented operational
+              assets and data, and where even small improvements have a significant impact on the bottom line.</p>
           </div>
         </div>
 
@@ -1511,14 +1986,45 @@
       </div>
     </section>
 
-<section class="section-pad warm" id="faq"><div class="container-xl"><div class="eyebrow">Common questions</div><h2 class="section-title">FAQ</h2><details class="vision-faq"><summary>What is available today?</summary><p>Our initial development focuses on physics-based modelling and Sentinel, an engineering investigation MVP. Other layers describe our research and long-term direction.</p></details><details class="vision-faq"><summary>Do we need to replace existing systems?</summary><p>No. Our approach is to integrate with existing historians, SCADA, PLCs and engineering records wherever practical.</p></details><details class="vision-faq"><summary>Can we start with a narrow use case?</summary><p>Yes. We aim to start with one defined problem, asset or process and agree success criteria and data requirements before expanding.</p></details><details class="vision-faq"><summary>Does Veldar provide sensors or controllers today?</summary><p>These are areas of exploration, not currently advertised products. We want to understand where existing technology falls short before developing or partnering on hardware.</p></details><details class="vision-faq"><summary>How does autonomy fit into the vision?</summary><p>Autonomy is a progression from advisory intelligence to validated, supervised interventions and bounded control, with appropriate independent safety protections.</p></details></div></section>
+    <section class="section-pad warm" id="faq">
+      <div class="container-xl">
+        <div class="eyebrow">Common questions</div>
+        <h2 class="section-title">FAQ</h2>
+        <details class="vision-faq">
+          <summary>What is available today?</summary>
+          <p>Our initial development focuses on physics-based modelling and Sentinel, an engineering investigation MVP.
+            Other layers describe our research and long-term direction.</p>
+        </details>
+        <details class="vision-faq">
+          <summary>Do we need to replace existing systems?</summary>
+          <p>No. Our approach is to integrate with existing historians, SCADA, PLCs and engineering records wherever
+            practical.</p>
+        </details>
+        <details class="vision-faq">
+          <summary>Can we start with a narrow use case?</summary>
+          <p>Yes. We aim to start with one defined problem, asset or process and agree success criteria and data
+            requirements before expanding.</p>
+        </details>
+        <details class="vision-faq">
+          <summary>Does Veldar provide sensors or controllers today?</summary>
+          <p>These are areas of exploration, not currently advertised products. We want to understand where existing
+            technology falls short before developing or partnering on hardware.</p>
+        </details>
+        <details class="vision-faq">
+          <summary>How does autonomy fit into the vision?</summary>
+          <p>Autonomy is a progression from advisory intelligence to validated, supervised interventions and bounded
+            control, with appropriate independent safety protections.</p>
+        </details>
+      </div>
+    </section>
     <section class="section-pad light" id="contact">
       <div class="container-xl">
         <div class="contact-card reveal">
           <div class="contact-copy">
             <div class="eyebrow" style="color:var(--bronze-light)">Start a conversation</div>
             <h2>Where is intelligence constrained in your operation?</h2>
-            <p>Tell us about a costly engineering problem, a modelling challenge, missing measurements, fragmented data or an automation opportunity. We are exploring focused design partnerships across the stack.</p>
+            <p>Tell us about a costly engineering problem, a modelling challenge, missing measurements, fragmented data
+              or an automation opportunity. We are exploring focused design partnerships across the stack.</p>
 
             <div class="mt-5">
               <div
